@@ -1,0 +1,85 @@
+{
+  "project": "BB-2726 series 7918 - statue on reef, diagonal surge wraps and reconverges",
+  "theme": "statue",
+  "created": "2026-12-19T12:02:26Z",
+  "blender": "4.2.2 LTS (headless, python 3.11.7)",
+  "simulation": {
+    "engine": "Mantaflow (FLIP liquid)",
+    "domain": {
+      "size_m": [
+        12,
+        10,
+        5
+      ],
+      "center": [
+        0,
+        0,
+        0.2
+      ],
+      "resolution_max": 128,
+      "cache": "MODULAR",
+      "time_scale": 0.5
+    },
+    "inflow": {
+      "object": "WaveFlow (cube)",
+      "size_m": [
+        4.0,
+        8.6,
+        1.7
+      ],
+      "z_center": 0.3,
+      "geometry": "LIQUID use_inflow",
+      "motion": "x -4.0 -> -1.94, y -0.6 -> +0.6 at 1 grid cell/frame over frames 1-23 (diagonal); inflow switched OFF at frame 24 (surge, not continuous injection)"
+    },
+    "colliders": [
+      "SeaFloor",
+      "ReefA",
+      "ReefB",
+      "ReefC",
+      "Statue_Pedestal",
+      "Statue_Body",
+      "Statue_Head"
+    ],
+    "causal_control_scene": "WAVE_CAUSAL=1 removes ReefA/B/C + Statue_* (keeps SeaFloor) - surge must then pass straight through",
+    "rebuild": "blender -b scene.blend then bpy.ops.fluid.bake_all() (or run prod_run.py); scene build is fully procedural with no randomness - cache regenerates identically",
+    "frames": 144,
+    "fps": 24,
+    "duration_s": 6.0
+  },
+  "render": {
+    "engine": "CYCLES CPU",
+    "samples": 32,
+    "denoise": true,
+    "resolution": [
+      1280,
+      720
+    ],
+    "color_depth": 16,
+    "view_transform": "Filmic"
+  },
+  "assets": {
+    "third_party": 0,
+    "procedural": [
+      "all geometry (ico-sphere + clouds displace + primitives)",
+      "all materials (Principled BSDF nodes)",
+      "world (Nishita sky)"
+    ],
+    "note": "zero external files, zero fonts, zero plugins; full rights transfer possible"
+  },
+  "causal_control": {
+    "file": "01_project/scene_causal_control.blend",
+    "frames": "08_preview/causal_control/frame_040.png vs 04_render/f040.png",
+    "proof": "statue removed -> surge passes straight through; solver, not keyframed fragments"
+  },
+  "rights": "100% original procedural work; see 08_preview/RIGHTS.md",
+  "deliverable_map": {
+    "01_project": "main + causal control .blend and all rebuild scripts",
+    "02_assets": "not used (no external assets) - note only",
+    "03_cache": "Mantaflow MODULAR bake cache (main included; control rebuildable)",
+    "04_render": "144 PNG frames (16-bit)",
+    "05_edit": "not used (single continuous shot) - note only",
+    "06_audio": "not used (silent) - note only",
+    "07_output": "MP4 24fps (libx264 crf18) + causal control frames",
+    "08_preview": "GIF preview + RIGHTS.md + causal control frames"
+  }
+}
